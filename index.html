@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preload" as="image" media="(orientation: landscape)" href="/hero/stormwatch.webp" fetchpriority="high" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <title>Stormwatch</title>
+    <meta name="description" content="Take the night watch aboard Stormwatch, a polar crawler on the frozen moon Orsa. Explore five decks and drive across the ice beneath a ringed gas giant." />
+    <link rel="canonical" href="https://stormwatch.scottsun.io" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Stormwatch" />
+    <meta property="og:url" content="https://stormwatch.scottsun.io" />
+    <meta property="og:title" content="Stormwatch — A spark of warmth in the white desert" />
+    <meta property="og:description" content="Take the night watch aboard Stormwatch, a polar crawler on the frozen moon Orsa. Explore five decks and drive across the ice beneath a ringed gas giant." />
+    <meta property="og:image" content="https://stormwatch.scottsun.io/og_image.jpeg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Warm light spills from the windows of Stormwatch as the crawler crosses a snowy plain beneath the rings of Lys." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Stormwatch — A spark of warmth in the white desert" />
+    <meta name="twitter:description" content="Take the night watch aboard Stormwatch, a polar crawler on the frozen moon Orsa. Explore five decks and drive across the ice beneath a ringed gas giant." />
+    <meta name="twitter:image" content="https://stormwatch.scottsun.io/og_image.jpeg" />
+    <meta name="twitter:image:alt" content="Warm light spills from the windows of Stormwatch as the crawler crosses a snowy plain beneath the rings of Lys." />
+    <script type="module" crossorigin src="/assets/index-Df6UQ3s6.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BsirZtQS.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="surface" aria-label="Stormwatch. First person polar expedition"></canvas>
+      <section id="veil" data-mode="loading" aria-label="Game menu">
+        <picture>
+          <source media="(orientation: portrait)" />
+          <img class="hero" alt="" fetchpriority="high" />
+        </picture>
+        <script>
+          // Choose the menu before first paint. Only the image changes on rotation.
+          const menu = document.getElementById('veil')
+          if (navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+              (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ||
+              (matchMedia('(pointer: coarse) and (hover: none)').matches && !matchMedia('(any-pointer: fine)').matches)) {
+            menu.dataset.mode = 'mobile'
+            menu.querySelector('source').srcset = '/hero/portrait.webp'
+          }
+          menu.querySelector('.hero').src = '/hero/stormwatch.webp'
+        </script>
+        <h1><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20863%2064'%20fill='%23f5f8fa'%20fill-rule='evenodd'%3e%3ctitle%3eStormwatch%3c/title%3e%3cpath%20d='M63%2011H17q-5%200-5%205v5q0%204%205%204l31%202q16%201%2016%2015v7q0%2015-16%2015H0V53h47q5%200%205-5v-5q0-5-5-5l-31-2Q0%2035%200%2021v-6Q0%200%2016%200h47Z'/%3e%3cpath%20id='t'%20d='M82%200h64v11h-26v53h-12V11H82Z'/%3e%3cpath%20d='M184%200h28q20%200%2020%2020v24q0%2020-20%2020h-28q-20%200-20-20V20q0-20%2020-20Zm1%2011q-9%200-9%209v24q0%209%209%209h26q9%200%209-9V20q0-9-9-9Z'/%3e%3cpath%20d='M253%2064V0h46q18%200%2018%2017v9q0%2014-14%2016l17%2022h-15l-16-21h-14V32h23q7%200%207-7v-7q0-7-7-7h-33v53Z'/%3e%3cpath%20d='M339%2064V0h15l26%2038%2026-38h15v64h-12V18l-26%2037h-6l-26-37v46Z'/%3e%3cpath%20d='M440%200h13l14%2048%2016-48h13l16%2048%2014-48h13l-20%2064h-14l-16-47-15%2047h-14Z'/%3e%3cpath%20d='m545%2064%2031-64h13l31%2064h-14l-7-15h-26l5-11h16l-12-25-24%2051Z'/%3e%3cuse%20href='%23t'%20x='547'/%3e%3cpath%20d='M777%200v11h-45q-9%200-9%209v24q0%209%209%209h45v11h-46q-20%200-20-20V20q0-20%2020-20Z'/%3e%3cpath%20d='M797%200h12v26h42V0h12v64h-12V37h-42v27h-12Z'/%3e%3c/svg%3e" alt="Stormwatch" width="863" height="64" /></h1>
+        <div class="entry">
+          <p id="beacon"><strong>Beacon not found,</strong> please visit the experience on desktop, Chromium browsers recommended.</p>
+          <h2>Paused</h2>
+          <div id="loading" role="status">
+            <div class="progress-label">Loading <span id="percent">0%</span></div>
+            <div class="track"><div id="progress"></div></div>
+          </div>
+          <button type="button" id="enter" disabled>
+            <span id="action">Enter</span>
+          </button>
+          <span id="state" role="alert"></span>
+          <pre id="diagnostic" role="alert"></pre>
+        </div>
+        <footer aria-label="Controls">
+          <div><kbd>WASD</kbd> Walk / drive</div><div><kbd>Mouse</kbd> Look / orbit</div>
+          <div><kbd>Shift</kbd> Run</div><div><kbd>Space</kbd> Jump / brake</div>
+          <div><kbd>E</kbd> Use / stand</div><div><kbd>R</kbd> Exterior</div>
+          <div><kbd>F</kbd> Drive</div><div><kbd>L</kbd> Lamps</div><div><kbd>Scroll</kbd> Zoom</div><div><kbd>Esc</kbd> Pause</div>
+        </footer>
+      </section>
+      <div id="cue" hidden></div>
+      <div id="aim" hidden></div>
+      <div id="driving" hidden></div>
+    </main>
+  </body>
+</html>
