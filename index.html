@@ -23,12 +23,72 @@
     <meta name="twitter:description" content="Take the night watch aboard Stormwatch, a polar crawler on the frozen moon Orsa. Explore five decks and drive across the ice beneath a ringed gas giant." />
     <meta name="twitter:image" content="https://stormwatch.scottsun.io/og_image.jpeg" />
     <meta name="twitter:image:alt" content="Warm light spills from the windows of Stormwatch as the crawler crosses a snowy plain beneath the rings of Lys." />
-    <script type="module" crossorigin src="/assets/index-fbImAUrQ.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BsirZtQS.css">
+    <script type="module" crossorigin src="/assets/index-ZKEcCuGQ.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Z2nsEjih.css">
   </head>
   <body>
     <main id="app">
       <canvas id="surface" aria-label="Stormwatch. First person polar expedition"></canvas>
+      <section id="chart" aria-label="Planetary chart" hidden>
+        <div id="chart-curtain">
+          <canvas id="transit-scene" width="0" height="0" aria-hidden="true" hidden></canvas>
+          <div id="transit" role="dialog" aria-modal="true" aria-labelledby="transit-label transit-place" aria-describedby="transit-time transit-stage" hidden>
+            <div class="transit-panel">
+              <div class="transit-detail">
+                <div id="transit-label">Teleporting</div>
+                <div id="transit-place"></div>
+                <div class="transit-fix">
+                  <span id="transit-time">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <g class="sun"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></g>
+                      <path class="moon" d="M10 2a10 10 0 1 0 12 12A9 9 0 0 1 10 2Z"/>
+                    </svg>
+                    <span></span>
+                  </span>
+                  <span id="transit-coordinates"></span>
+                </div>
+              </div>
+              <div class="transit-scope" aria-hidden="true">
+                <canvas width="0" height="0" id="transit-globe"></canvas>
+                <i class="transit-orbit"></i>
+                <i class="transit-beacon"></i>
+              </div>
+              <div class="transit-status">
+                <span id="transit-stage" role="status" aria-atomic="true"></span>
+                <span class="transit-key"><kbd>Esc</kbd> Pause</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="chart-ink">
+          <div class="chart-heading">Orsa</div>
+          <div id="chart-marks"></div>
+          <div class="chart-label" aria-live="polite" aria-atomic="true">
+            <div class="chart-choice" id="chart-location">
+              <div>
+                <div id="chart-name"></div>
+                <div id="chart-caption"></div>
+              </div>
+            </div>
+            <div class="chart-choice" id="chart-time" role="radiogroup" aria-label="Time of day">
+              <span id="chart-day" role="radio">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="5"/>
+                  <path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>
+                </svg>Day
+              </span>
+              <span id="chart-night" role="radio">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M10 2a10 10 0 1 0 12 12A9 9 0 0 1 10 2Z"/>
+                </svg>Night
+              </span>
+            </div>
+          </div>
+          <div class="chart-keys">
+            <span>↑ ↓</span> Row <span>← →</span> Change <span>Enter</span> Apply <span>E</span> Close
+          </div>
+        </div>
+      </section>
       <section id="veil" data-mode="loading" aria-label="Game menu">
         <picture>
           <source media="(orientation: portrait)" />
