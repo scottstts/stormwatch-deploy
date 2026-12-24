@@ -23,8 +23,8 @@
     <meta name="twitter:description" content="Take the night watch aboard Stormwatch, a polar crawler on the frozen moon Orsa. Explore five decks and drive across the ice beneath a ringed gas giant." />
     <meta name="twitter:image" content="https://stormwatch.scottsun.io/og_image.jpeg" />
     <meta name="twitter:image:alt" content="Warm light spills from the windows of Stormwatch as the crawler crosses a snowy plain beneath the rings of Lys." />
-    <script type="module" crossorigin src="/assets/index-BOKekYbv.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Z2nsEjih.css">
+    <script type="module" crossorigin src="/assets/index-CZDle5Gt.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-_cj8qqyr.css">
   </head>
   <body>
     <main id="app">
@@ -84,8 +84,9 @@
               </span>
             </div>
           </div>
-          <div class="chart-keys">
-            <span>↑ ↓</span> Row <span>← →</span> Change <span>Enter</span> Apply <span>E</span> Close
+          <div class="chart-keys key-hints">
+            <span><kbd>↑ ↓</kbd> Row</span><span><kbd>← →</kbd> Change</span>
+            <span><kbd>Enter</kbd> Apply</span><span><kbd>E</kbd> Close</span>
           </div>
         </div>
       </section>
@@ -119,16 +120,42 @@
           <span id="state" role="alert"></span>
           <pre id="diagnostic" role="alert"></pre>
         </div>
-        <footer aria-label="Controls">
+        <footer class="key-hints" aria-label="Controls">
           <div><kbd>WASD</kbd> Walk / drive</div><div><kbd>Mouse</kbd> Look / orbit</div>
           <div><kbd>Shift</kbd> Run</div><div><kbd>Space</kbd> Jump / brake</div>
           <div><kbd>E</kbd> Use / stand</div><div><kbd>R</kbd> Exterior</div>
           <div><kbd>F</kbd> Drive</div><div><kbd>L</kbd> Lamps</div><div><kbd>Scroll</kbd> Zoom</div><div><kbd>Esc</kbd> Pause</div>
         </footer>
       </section>
-      <div id="cue" hidden></div>
+      <div id="hud">
+        <div id="driving" hidden>
+          <svg viewBox="0 0 302 156" role="img" aria-label="Speed, outside air temperature and heading">
+            <g transform="translate(85 86)">
+              <g id="speed-scale"></g>
+              <path class="sweep" id="speed-arc"/>
+              <path class="indicator" id="speed-hand" d="M-3.5 -85H3.5L1 -64H-1Z"/>
+              <text id="speed" y="5"></text>
+              <text class="unit" y="24">KM/H</text>
+              <text id="gear" y="52"></text>
+            </g>
+            <g transform="translate(236 76)">
+              <g id="temp-scale"></g>
+              <path class="indicator" id="temp-hand" d="M-2.5 -57H2.5L1 -36H-1Z"/>
+              <text class="unit" y="-16">OUTSIDE</text>
+              <text id="outside-temp" y="5"></text>
+              <path class="rule" d="M-49 14H49"/>
+              <g transform="translate(-31 39)">
+                <circle class="symbol" r="11"/>
+                <path class="symbol" d="M0 -14v5M0 9v5M9 0h5M-9 0h-5"/>
+                <path class="indicator" id="bearing-hand" d="M0 -8 4 6 0 4 -4 6Z"/>
+              </g>
+              <text id="heading" x="12" y="46"></text>
+            </g>
+          </svg>
+        </div>
+        <div id="cue" class="key-hints" role="status" hidden></div>
+      </div>
       <div id="aim" hidden></div>
-      <div id="driving" hidden></div>
     </main>
   </body>
 </html>

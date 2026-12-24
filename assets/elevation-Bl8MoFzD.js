@@ -1,1 +1,0 @@
-import{Ft as e,_n as t,kn as n}from"./expedition-BxF4FHrz.js";function r(r,i,a,o,s){let c=i.floor().add(1).div(a),l=t(r,c).gather(0),u=t(r,c).gather(1),d=e(i),f=d.oneMinus(),p=n(f.x.mul(d.y),d.x.mul(d.y),d.x.mul(f.y),f.x.mul(f.y));return l.mul(256).add(u).dot(p).mul(255*o).add(s)}export{r as t};
