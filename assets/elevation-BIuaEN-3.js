@@ -1,0 +1,1 @@
+import{Mn as e,Rt as t,bn as n}from"./expedition-CGFQ-gsQ.js";function r(r,i,a,o,s){let c=i.floor().add(1).div(a),l=n(r,c).gather(0),u=n(r,c).gather(1),d=t(i),f=d.oneMinus(),p=e(f.x.mul(d.y),d.x.mul(d.y),d.x.mul(f.y),f.x.mul(f.y));return l.mul(256).add(u).dot(p).mul(255*o).add(s)}export{r as t};
