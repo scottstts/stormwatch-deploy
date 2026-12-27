@@ -23,8 +23,8 @@
     <meta name="twitter:description" content="Take the night watch aboard Stormwatch, a polar crawler on the frozen moon Orsa. Explore five decks and drive across the ice beneath a ringed gas giant." />
     <meta name="twitter:image" content="https://stormwatch.scottsun.io/og_image.jpeg" />
     <meta name="twitter:image:alt" content="Warm light spills from the windows of Stormwatch as the crawler crosses a snowy plain beneath the rings of Lys." />
-    <script type="module" crossorigin src="/assets/index-DhBCl_ar.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-_kHrmasi.css">
+    <script type="module" crossorigin src="/assets/index-tMGRJeD9.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-RRSfDeTA.css">
   </head>
   <body>
     <main id="app">
@@ -124,7 +124,7 @@
           <div><kbd>WASD</kbd> Walk / drive</div><div><kbd>Mouse</kbd> Look / orbit</div>
           <div><kbd>Shift</kbd> Run</div><div><kbd>Space</kbd> Jump / brake</div>
           <div><kbd>E</kbd> Use / ask / stand</div><div><kbd>R</kbd> Exterior</div>
-          <div><kbd>F</kbd> Drive</div><div><kbd>L</kbd> Lamps</div><div><kbd>Scroll</kbd> Zoom</div><div><kbd>Esc</kbd> Pause</div>
+          <div><kbd>F</kbd> Drive</div><div><kbd>L</kbd> Lamps</div><div><kbd>Scroll</kbd> Zoom</div><div><kbd>P</kbd> Photo</div><div><kbd>Esc</kbd> Pause</div>
         </footer>
       </section>
       <div id="hud">
@@ -166,6 +166,34 @@
         </div>
       </section>
       <div id="answer" role="status" hidden><strong></strong><span></span></div>
+      <section id="photo" aria-label="Photo mode" hidden>
+        <div class="photo-iris" aria-hidden="true"></div>
+        <div class="photo-flash" aria-hidden="true"></div>
+        <div class="photo-frame">
+          <i class="photo-corner tl" aria-hidden="true"></i>
+          <i class="photo-corner tr" aria-hidden="true"></i>
+          <i class="photo-corner bl" aria-hidden="true"></i>
+          <i class="photo-corner br" aria-hidden="true"></i>
+          <div class="photo-top">
+            <span class="photo-tag">Photo Mode</span>
+            <span id="photo-time-state">Frozen</span>
+            <span id="photo-lens">35mm · 4K 16:9</span>
+          </div>
+          <div id="photo-toast" role="status" aria-live="polite" hidden>
+            <span class="photo-spinner" aria-hidden="true"></span>
+            <span id="photo-toast-text"></span>
+          </div>
+          <div class="photo-keys key-hints">
+            <span><kbd>WASD</kbd> Fly</span>
+            <span><kbd>Q / E</kbd> Down / Up</span>
+            <span><kbd>Shift</kbd> Fast</span>
+            <span><kbd>Scroll</kbd> Zoom</span>
+            <span><kbd>T</kbd> <em id="photo-freeze-label">Resume</em></span>
+            <span><kbd>Space</kbd> Capture 4K</span>
+            <span><kbd>P</kbd> Exit</span>
+          </div>
+        </div>
+      </section>
     </main>
   </body>
 </html>
